@@ -163,3 +163,180 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .playback .auto-sound[aria-pressed=true]{border-color:#f2d4a6;color:#f2d4a6}
 
 :root{--city-poster:url("./city-poster.jpg")}
+
+/* Film layout: title, original video and controls occupy separate grid cells.
+   No UI is positioned over the film's embedded educational captions. */
+.film {
+  display: grid;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+  grid-template-areas: "mast mast" "title video" "dock dock";
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding: clamp(16px, 3vw, 42px);
+  min-height: 0;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  background: #28231e;
+}
+.film > .shade { display: none; }
+.film > .mast {
+  grid-area: mast;
+  position: static;
+  inset: auto;
+  padding: 0;
+  align-self: start;
+  min-width: 0;
+}
+.film > .film-content {
+  grid-area: title;
+  position: static;
+  align-self: center;
+  padding: 0;
+  min-width: 0;
+}
+.film > .film-content h1 {
+  font-size: clamp(30px, 4.1vw, 73px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: initial;
+  overflow-wrap: normal;
+  margin: 0;
+  max-width: 100%;
+}
+.film > .hero-video {
+  grid-area: video;
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  max-height: min(68svh, 850px);
+  object-fit: contain;
+  object-position: center;
+  background: #171410;
+  border-radius: 9px;
+  align-self: center;
+}
+.film > .hero-dock {
+  grid-area: dock;
+  position: static;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 12px 0 0;
+  border-top: 1px solid #a08a7066;
+}
+.film > .hero-dock > .btn { min-height: 44px; }
+.film > .hero-dock > .playback {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-left: auto;
+  gap: 6px;
+}
+@media (max-width: 700px) {
+  .film {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "mast" "title" "video" "dock";
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    height: auto;
+    min-height: 0;
+    padding: 12px 12px 16px;
+    gap: 10px;
+  }
+  .film > .film-content h1 {
+    font-size: clamp(30px, 7vw, 46px);
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+  .film > .hero-video { max-height: 65svh; }
+  .film > .hero-dock {
+    justify-content: center;
+    gap: 6px;
+    padding-top: 9px;
+  }
+  .film > .hero-dock > .btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: .9rem;
+  }
+  .film > .hero-dock > .playback {
+    flex: 1 1 100%;
+    margin: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .film {
+    /* Reserve the existing fixed app navigation's space at the bottom. */
+    height: calc(100svh - 76px - env(safe-area-inset-bottom, 0px));
+    min-height: 480px;
+  }
+  .film > .hero-video {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: 9/16;
+    object-fit: contain;
+  }
+}
+@media (max-width: 350px) {
+  .film { padding-inline: 8px; }
+  .film > .mast { gap: 5px; font-size: .7rem; }
+  .film > .hero-dock > .btn { font-size: .78rem; padding-inline: 6px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .film > .hero-video { max-height: 60svh; }
+}
+
+
+/* Final mobile refinement: restore the original cinematic title on the film.
+   On portrait phones only, title and image share a grid cell; the dock never does. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .film {
+    grid-template-areas: "mast" "video" "dock";
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .film > .hero-video {
+    grid-area: video;
+    z-index: 0;
+    object-fit: contain;
+    object-position: center;
+    background: #171410;
+  }
+  .film > .film-content {
+    grid-area: video;
+    z-index: 1;
+    align-self: start;
+    justify-self: stretch;
+    padding: clamp(30px, 8svh, 85px) clamp(12px, 5vw, 28px) 0;
+    pointer-events: none;
+  }
+  .film > .film-content h1 {
+    color: #faefe0;
+    font-size: clamp(35px, 10.2vw, 64px);
+    line-height: .93;
+    letter-spacing: -.055em;
+    text-shadow: 0 2px 10px #171410bf, 0 3px 20px #17141080;
+  }
+  .film > .hero-dock {
+    grid-area: dock;
+    z-index: 2;
+    position: static;
+    inset: auto;
+    background: #28231e;
+  }
+}
