@@ -162,4 +162,4 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .playback .auto-sound{min-height:44px;padding:5px 8px;font-size:.72rem}
 .playback .auto-sound[aria-pressed=true]{border-color:#f2d4a6;color:#f2d4a6}
 
-:root{--city-poster:url("../images/city-poster.jpg")}
+:root{--city-poster:url("./city-poster.jpg")}

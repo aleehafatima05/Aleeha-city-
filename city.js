@@ -71,7 +71,7 @@ function attemptPlayback(){
   }else reflectPlayback();
  });
 }
-const sources={mobile:'assets/video/city-mobile.mp4',desktop:'assets/video/city-desktop.mp4'};
+const sources={mobile:'./city-mobile.mp4',desktop:'./city-desktop.mp4'};
 let fallbackUsed=false;
 let pendingTime=0;
 function loadFormat(next, position=0){
@@ -99,9 +99,8 @@ reflectPlayback();
 chooseFormat();
 if(portrait.addEventListener)portrait.addEventListener('change',chooseFormat);
 else portrait.addListener(chooseFormat);
-reduce.addEventListener('change',event=>{
- if(event.matches){userPaused=true;video.pause();}
-});
+const onReduceChange=event=>{if(event.matches){userPaused=true;video.pause();}};
+if(reduce.addEventListener)reduce.addEventListener('change',onReduceChange);else if(reduce.addListener)reduce.addListener(onReduceChange);
 $('play').onclick=()=>{
  if(video.error){userPaused=false;fallbackUsed=false;loadFormat(portrait.matches?'mobile':'desktop');return;}
  userPaused=!video.paused;
